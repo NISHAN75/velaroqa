@@ -8,13 +8,13 @@ import "./index.css";
 import App from "./App";
 import { ProductsProvider } from "./context/ProductsContext";
 
-// Page-er scrollbar overlay style-e (body-te apply)
+// Overlay scrollbar style for the page (applied to body)
 OverlayScrollbars(document.body, {
   scrollbars: {
     theme: "os-theme-dark",
-    autoHide: "scroll",      // scroll korle dekhabe, thamle hide hobe
+    autoHide: "scroll",      // shows while scrolling, hides when scrolling stops
     autoHideDelay: 800,
-    clickScroll: true,       // track-e click korle oi jaygay jabe
+    clickScroll: true,       // clicking the track jumps to that position
   },
 });
 

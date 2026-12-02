@@ -1,7 +1,7 @@
 import { useState, useEffect, useCallback } from "react";
 import { ChevronLeft, ChevronRight, Zap } from "lucide-react";
 import { heroSlides } from "../../../data/heroSlides";
-import { IMAGE_URL } from "../../../data/products"; // path tomar folder onujayi thik koro
+import { IMAGE_URL } from "../../../data/products"; // adjust the path to match your folder structure
 import { Link } from "react-router-dom";
 import "./Hero.css";
 
@@ -9,7 +9,7 @@ const AUTOPLAY_MS = 5000; // <-- auto-slide speed (5000 = 5 second)
 
 const VIDEO_EXT = /\.(mp4|webm|ogg|mov|m4v)(\?.*)?$/i;
 
-// "https://..."            -> jemon ache
+// "https://..."            -> used as-is
 // "/uploads/a.mp4"         -> backend URL + path
 // "images/slider/a.webp"   -> "/images/slider/a.webp" (local public folder)
 const resolveSrc = (src) => {
@@ -19,7 +19,7 @@ const resolveSrc = (src) => {
   return src.startsWith("/") ? src : `/${src}`;
 };
 
-// Dan er media (bgVideo nai emon slide er jonno): video hole <video>, na hole <img>
+// Right-side media (for slides without bgVideo): <video> if it's a video, otherwise <img>
 function getMedia(slide) {
   const raw =
     slide.video || slide.video_url || slide.media || slide.image || slide.image_url || "";
@@ -36,7 +36,7 @@ function getMedia(slide) {
 const MEDIA_CLASS =
   "block h-auto max-h-[280px] w-auto max-w-full rounded-lg object-contain shadow-2xl shadow-black/40 ring-1 ring-white/10 min-[480px]:max-h-[320px] sm:max-h-[400px] md:max-h-[500px]";
 
-// Shob slide e same font size. Bodlate chaile ekhane bodlao
+// Same font size on all slides. Change it here if needed
 const SUBTITLE_CLASS = "text-[10px] min-[480px]:text-sm sm:text-base md:text-xl";
 const TITLE_CLASS =
   "text-base min-[480px]:text-2xl sm:text-3xl lg:text-5xl xl:text-[64px]";
@@ -56,7 +56,7 @@ function HeroMedia({ slide }) {
         poster={poster || undefined}
         className={MEDIA_CLASS}
         autoPlay
-        muted // browser e autoplay er jonno muted must
+        muted // required for autoplay in browsers
         loop
         playsInline
         preload="metadata"
@@ -75,7 +75,7 @@ function HeroMedia({ slide }) {
   );
 }
 
-// Background video: slide e bgVideo thakle poorto slide er pichone chole
+// Background video: if the slide has bgVideo, it plays behind the whole slide
 function HeroBackground({ slide }) {
   const src = resolveSrc(slide.bgVideo);
   if (!src) return null;
@@ -94,7 +94,7 @@ function HeroBackground({ slide }) {
         preload="auto"
         aria-hidden="true"
       />
-      {/* Overlay: jate text porha jay. Beshi/kom dark korte bg-black/50 bodlao */}
+      {/* Overlay: keeps the text readable. Change bg-black/50 to make it darker or lighter */}
       <div className="absolute inset-0 bg-black/50" aria-hidden="true" />
     </>
   );
@@ -117,7 +117,7 @@ export default function Hero({ slides = heroSlides }) {
   const slide = slides[index];
   const hasBg = Boolean(slide.bgVideo); // true = background video slide
 
-  // bgVideo slide e single column (text beshi jayga pabe), normal slide e ager grid
+  // bgVideo slides use a single column (text gets more room); normal slides keep the previous grid
   const gridCols = hasBg
     ? "grid-cols-1"
     : "grid-cols-[1.35fr_1fr] md:grid-cols-[6fr_0.5fr_3.5fr]";
@@ -135,7 +135,7 @@ export default function Hero({ slides = heroSlides }) {
       onFocus={() => setPaused(true)}
       onBlur={() => setPaused(false)}
     >
-      {/* Gradient color change korte chaile index.css e --color-hero-from/via/to bodlao */}
+      {/* To change the gradient color, edit --color-hero-from/via/to in index.css */}
       <div className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-hero-from via-hero-via to-hero-to">
         {/*
           bgVideo thakle : poorto slide e video background, text bam e (single column)
@@ -151,7 +151,7 @@ export default function Hero({ slides = heroSlides }) {
         >
           <HeroBackground slide={slide} />
 
-          {/* Text column: relative z-10 must, nahole video er niche chole jabe */}
+          {/* Text column: relative z-10 is required, otherwise it goes under the video */}
           <div
             className={`relative z-10 flex min-w-0 flex-col items-start ${
               hasBg ? "max-w-[85%] sm:max-w-[75%] lg:max-w-[70%]" : ""
@@ -189,7 +189,7 @@ export default function Hero({ slides = heroSlides }) {
             </div>
           </div>
 
-          {/* Dan er media: shudhu bg video na thakle dekhabe */}
+          {/* Right-side media: shown only when there is no bg video */}
           {!hasBg && (
             <div className="flex min-w-0 items-center justify-center md:col-start-3">
               <HeroMedia slide={slide} />

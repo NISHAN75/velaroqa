@@ -22,7 +22,7 @@ export default function Home() {
       <LatestProducts />
       <Testimonials />
 
-      {/* Categories, FeaturedProducts, LatestProducts, PromotionalBanner pore ekhane boshbe */}
+      {/* Categories, FeaturedProducts, LatestProducts, PromotionalBanner will be added here later */}
     </>
   );
 }

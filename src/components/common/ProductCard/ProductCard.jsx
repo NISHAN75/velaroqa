@@ -2,12 +2,12 @@ import { useState } from "react";
 import { createPortal } from "react-dom";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
-import OrderModal from "../OrderModal/OrderModal"; // path tomar folder onujayi thik koro
+import OrderModal from "../OrderModal/OrderModal"; // adjust the path to match your folder structure
 import "./ProductCard.css";
 
 const CURRENCY = "QR";
 
-// size nai hole ei list dekhabe (ProductDetails er moto)
+// fallback size list used when the product has no sizes (same as ProductDetails)
 const DEFAULT_SIZES = [39, 40, 41, 42, 43, 44];
 
 // 199 -> "QR 199.00", 119.25 -> "QR 119.25", 1500 -> "QR 1,500.00"
@@ -122,7 +122,7 @@ export default function ProductCard({ product, variant = "default" }) {
         </div>
       </div>
 
-      {/* Portal: card er hover transform/overflow-hidden modal ke atkabe na */}
+      {/* Portal: so the card's hover transform/overflow-hidden doesn't clip the modal */}
       {!isFeatured &&
         createPortal(
           <OrderModal

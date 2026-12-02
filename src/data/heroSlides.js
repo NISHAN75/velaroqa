@@ -1,8 +1,8 @@
 // Media rule (Hero.jsx e):
-//   bgVideo: "..."  -> poorto slide er background e video autoplay (poster = video load howar age)
-//   image: "..."    -> normal slide (dan e image)
-// Path: public/ folder er file "images/slider/x.mp4" likhle hoy.
-//       Backend theke ashle "/uploads/x.mp4" ba full "https://..." dile hoy.
+//   bgVideo: "..."  -> autoplay video as the full slide background (poster = shown before the video loads)
+//   image: "..."    -> normal slide (image on the right)
+// Path: for a file in the public/ folder, write "images/slider/x.mp4".
+//       If it comes from the backend, use "/uploads/x.mp4" or a full "https://..." URL.
 
 export const heroSlides = [
   {
@@ -23,7 +23,7 @@ export const heroSlides = [
     title: ["BUILT FOR", "EVERYDAY", "CONFIDENCE"],
     primaryCta: { label: "Shop Now", href: "/shop" },
     secondaryCta: { label: "Categories", href: "#categories" },
-    bgVideo: "images/slider/street-edition.mp4", // <-- tomar 2nd video er path dao
+    bgVideo: "images/slider/street-edition.mp4", // <-- put the path of your 2nd video here
     poster: "images/slider/file_0000000057f481fa89485f6c41b7ea03.png",
     imageAlt: "velaro street edition shoe",
   },

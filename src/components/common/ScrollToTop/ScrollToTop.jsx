@@ -2,8 +2,8 @@ import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import { useLenis } from "lenis/react";
 
-// Router page change kore reload chhara, tai purono scroll position theke jay.
-// Lenis nijer scroll state rakhe, tai window.scrollTo na diye Lenis-er scrollTo use korchi.
+// The router changes pages without a reload, so the old scroll position is kept.
+// Lenis keeps its own scroll state, so we use Lenis's scrollTo instead of window.scrollTo.
 export default function ScrollToTop() {
   const { pathname } = useLocation();
   const lenis = useLenis();

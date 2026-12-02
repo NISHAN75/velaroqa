@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* ===== Brand colors: client color change korle SHUDHU ekhane change korben ===== */
+/* ===== Brand colors: if the client wants a new color scheme, change ONLY here ===== */
 @theme static {
   /* Brand */
   --color-primary: #8b6220;
@@ -12,12 +12,12 @@
 
   /* Text / dark */
   --color-ink: #1c1710;
-  --color-muted: #6b6558; /* warm gray: text-slate-500 er jaigai text-muted */
+  --color-muted: #6b6558; /* warm gray: use text-muted instead of text-slate-500 */
 
   /* Backgrounds, borders, tints (light cream) */
-  --color-background: #fdf8ec;     /* website er main background */
+  --color-background: #fdf8ec;     /* main website background */
   --color-card: #fffdf7;           /* card, modal, dropdown */
-  --color-surface: #f6efdf;        /* alada section er background */
+  --color-surface: #f6efdf;        /* background for separate sections */
   --color-line: #ebe2cc;
   --color-tint: #f4ead2;
   --color-tint-soft: #f9f2e1;
@@ -33,7 +33,7 @@
   --color-dark: var(--color-primary);
   --color-dark-hover: var(--color-primary-dark);
 
-  /* Extra tints (hardcoded hex gula replace korte) */
+  /* Extra tints (to replace hardcoded hex values) */
   --color-primary-300: #dbbd78;
   --color-tint-strong: #efe2c2;   /* header hover, active pill */
   --color-tint-border: #e2d3ac;   /* chat suggestion border, scrollbar */
@@ -46,12 +46,12 @@
   --color-hero-via: #241a0e;
   --color-hero-to: #5c4220;
 
-  /* Category card gradient er extra shade */
+  /* Extra shade for the category card gradient */
   --color-primary-mid: #4d3713;
   --color-primary-mid2: #37280f;
   --color-primary-night: #1d1509;
 
-  /* Non-brand (client change na korle o hoy, kintu ek jaigai thakuk) */
+  /* Non-brand (the client doesn't have to change these, but keep them in one place) */
   --color-star: #f5b301;
   --color-online: #4ade80;
 }

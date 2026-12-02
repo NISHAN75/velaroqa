@@ -88,7 +88,7 @@ export default function ProductDetails() {
   const [activeImage, setActiveImage] = useState(0);
   const [orderOpen, setOrderOpen] = useState(false);
 
-  // product change hole (ba notun page e gele) first image e fire jabe
+  // when the product changes (or a new page opens), go back to the first image
   useEffect(() => {
     setActiveImage(0);
     setSelectedSize(null);
@@ -130,7 +130,7 @@ export default function ProductDetails() {
   ).filter(Boolean);
   const image = gallery[activeImage] || gallery[0];
 
-  // ---- Price (API te string ashe: "150.00") ----
+  // ---- Price (the API returns a string: "150.00") ----
   const price = Number(product.price);
   const discountRaw = product.discountPrice ?? product.discount;
   const discountPrice =

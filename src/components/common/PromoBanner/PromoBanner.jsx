@@ -8,7 +8,7 @@ const PROMO = {
   imageAlt: "Velaro - Step into luxury. Suede loafers, monk strap shoes and leather sandals",
   buttonText: "Shop Now",
   buttonLink: "/shop",
-  code: "STEP30", // code dekhate na chaile "" (khali) rakho
+  code: "STEP30", // leave as "" (empty) to hide the code
 };
 
 function Controls({ promo, center = false }) {
@@ -83,7 +83,7 @@ export default function PromoBanner({ promo = PROMO }) {
             </div>
           </div>
 
-          {/* Mobile: image er niche, centered */}
+          {/* Mobile: below the image, centered */}
           <div className="bg-white px-4 pb-5 pt-1 md:hidden">
             <Controls promo={promo} center />
           </div>

@@ -4,7 +4,7 @@ import { Search, Menu, X } from "lucide-react";
 import "./Header.css";
 
 /* ---------- Config (edit here, not in the JSX) ---------- */
-// match = ei path gulo te thakle link ta active dekhabe
+// match = the link is shown as active when the current path is one of these
 const NAV_LINKS = [
   { label: "Home", href: "/", match: ["/"] },
   { label: "Shop", href: "/shop", match: ["/shop", "/product"] },
@@ -18,7 +18,7 @@ const TOP_BAR_LINKS = [
 
 /* ---------- Which link is active on the current page ---------- */
 function isLinkActive(link, { pathname, hash }) {
-  // Contact = home page er #contact section
+  // Contact = the #contact section of the home page
   if (link.hash) return pathname === "/" && hash === link.hash;
 
   // Home = only "/" (and not while Contact section is selected)
@@ -39,7 +39,7 @@ export function Logo() {
       <img
         src="/images/logo/velaro.png"
         alt="Velaro"
-        // Logo size ekhane change korben: mobile h-14, desktop h-20
+        // Change the logo size here: mobile h-14, desktop h-20
         className="h-14 w-auto object-contain sm:h-20"
       />
     </Link>
@@ -59,7 +59,7 @@ function IconButton({ label, children, onClick, className = "" }) {
   );
 }
 
-// Enter chaple (ba search icon e click korle) onSubmit call hoy
+// onSubmit is called when Enter is pressed (or the search icon is clicked)
 function SearchField({ value, onChange, onSubmit, className = "" }) {
   return (
     <form
@@ -136,7 +136,7 @@ export default function Header() {
     <header className="sticky top-0 z-50 font-['Plus_Jakarta_Sans',sans-serif]">
       {/* Main bar */}
       <div className="border-b border-slate-200/70 bg-white/90 backdrop-blur">
-        {/* Header height: mobile 76px, desktop 84px (logo er sathe match kore) */}
+        {/* Header height: mobile 76px, desktop 84px (matches the logo) */}
         <div className="mx-auto flex h-[76px] max-w-7xl items-center justify-between gap-4 px-4 sm:h-[84px] sm:px-6 lg:px-8">
           <Logo />
 

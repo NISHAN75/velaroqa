@@ -13,7 +13,7 @@ export const API_URL = (
   import.meta.env.BACKEND_API_URL || "https://server.velaroqa.com"
 ).replace(/\/$/, "");
 
-// Image gulo alada host e thakle .env e VITE_IMAGE_URL dao (na dile API_URL-i use hobe)
+// If images are on a separate host, set VITE_IMAGE_URL in .env (otherwise API_URL is used)
 export const IMAGE_URL = (import.meta.env.VITE_IMAGE_URL || API_URL).replace(/\/$/, "");
 
 export const NEW_DAYS = 7; // a product shows the "New" tag for this many days
@@ -37,7 +37,7 @@ export function normalizeProduct(raw) {
   const isNew =
     Number.isFinite(createdAt) && Date.now() - createdAt <= NEW_DAYS * DAY_MS;
 
-  // images array thakle seta, na hole purono image_url
+  // use the images array if present, otherwise fall back to the old image_url
   const images = (
     Array.isArray(raw.images) && raw.images.length
       ? raw.images
