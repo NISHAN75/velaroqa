@@ -206,9 +206,6 @@ export default function Header() {
                     {l.label}
                   </a>
                 ))}
-                <span className="ml-auto rounded bg-tint px-2 py-1 font-semibold text-ink">
-                  $ BDT
-                </span>
               </div>
             </div>
           </div>

@@ -1,19 +1,19 @@
 // Edit name, tagline, link and image here.
 // Put images in public/images/categories/ (transparent PNG works best).
 export const categories = [
-  {
-    id: 1,
-    name: "Sneakers",
-    tagline: "Move Fresh",
-    href: "/shop?category=sneakers",
-    image: "/images/categories/category-01.png",
-    gradient: "from-primary-light via-primary-dark to-primary-darkest",
-  },
+  // {
+  //   id: 1,
+  //   name: "Sneakers",
+  //   tagline: "Move Fresh",
+  //   href: "/shop?category=sneakers",
+  //   image: "/images/categories/category-01.png",
+  //   gradient: "from-primary-light via-primary-dark to-primary-darkest",
+  // },
   {
     id: 2,
-    name: "Running",
-    tagline: "Go Further",
-    href: "/shop?category=running",
+    name: "Clog",
+    tagline: "Clog Further",
+    href: "/shop?category=clog",
     image: "/images/categories/category-02.png",
     gradient: "from-primary-dark via-primary-mid to-primary-darkest",
   },

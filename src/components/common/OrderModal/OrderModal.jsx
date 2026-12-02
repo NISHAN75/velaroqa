@@ -77,7 +77,8 @@ export default function OrderModal({
     const er = {};
     if (!form.name.trim()) er.name = "Full name is required";
     if (!/^[+\d][\d\s-]{6,}$/.test(form.phone.trim())) er.phone = "Please enter a valid phone number";
-    if (form.email.trim() && !/^\S+@\S+\.\S+$/.test(form.email.trim()))
+    if (!form.email.trim()) er.email = "Email is required";
+    else if (!/^\S+@\S+\.\S+$/.test(form.email.trim()))
       er.email = "Please enter a valid email address";
     if (!form.address.trim()) er.address = "Delivery address is required";
     setErrors(er);
@@ -95,7 +96,7 @@ export default function OrderModal({
       const payload = {
         product_id: product.id,
         name: form.name.trim(),
-        email: form.email.trim() || null,
+        email: form.email.trim(),
         phone: form.phone.trim(),
         delivery_address: form.address.trim(),
         quantity,
@@ -103,14 +104,11 @@ export default function OrderModal({
         total_price: total,
       };
 
-
       const res = await fetch(url, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
       });
-
-
 
       if (!res.ok) {
         let msg = `Order failed (${res.status})`;
@@ -234,9 +232,11 @@ export default function OrderModal({
             </div>
 
             <label className="mt-3 block text-xs font-bold text-ink">
-              Email <span className="font-normal text-slate-400">(for order updates)</span>
+              Email <span className="text-red-500">*</span>{" "}
+              <span className="font-normal text-slate-400">(for order updates)</span>
               <input
                 type="email"
+                required
                 value={form.email}
                 onChange={set("email")}
                 placeholder="jane@example.com"
